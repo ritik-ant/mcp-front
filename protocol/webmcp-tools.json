@@ -1,0 +1,101 @@
+{
+  "protocol": "webmcp",
+  "description": "Tools the page registers with window.toolManager.registerTool. Signup, list users, and delete users are intentionally absent. Login is only registered on /login. book_appointment is only registered on the protected desk.",
+  "tools": [
+    {
+      "name": "login",
+      "page": "/login",
+      "naturalLanguageProperties": {
+        "title": "Log in",
+        "description": "Log in on this page with email and password. On success the clinic desk opens in this browser. Do not ask for a token; the page keeps the session.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "email": {
+              "type": "string",
+              "description": "Account email."
+            },
+            "password": {
+              "type": "string",
+              "description": "Account password."
+            }
+          },
+          "required": ["email", "password"]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "token": { "type": "string" },
+            "user": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "email": { "type": "string" }
+              },
+              "required": ["id", "name", "email"]
+            }
+          },
+          "required": ["token", "user"]
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "untrustedContentHint": false,
+          "consequentialHint": true
+        }
+      }
+    },
+    {
+      "name": "book_appointment",
+      "page": "/dashboard",
+      "naturalLanguageProperties": {
+        "title": "Book an appointment",
+        "description": "Book a clinic appointment on the clinic desk for the person who is already logged in. Requires a patient name, a date in YYYY-MM-DD (today or later), a time in HH:MM, and a reason. Do not ask for a token.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "patientName": {
+              "type": "string",
+              "description": "Name of the person the visit is for."
+            },
+            "date": {
+              "type": "string",
+              "description": "Visit date in YYYY-MM-DD form. Must be today or later."
+            },
+            "time": {
+              "type": "string",
+              "description": "Visit time in HH:MM, 24-hour form."
+            },
+            "reason": {
+              "type": "string",
+              "description": "Why they are coming in."
+            }
+          },
+          "required": ["patientName", "date", "time", "reason"]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "appointment": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "patientName": { "type": "string" },
+                "date": { "type": "string" },
+                "time": { "type": "string" },
+                "reason": { "type": "string" }
+              },
+              "required": ["id", "patientName", "date", "time", "reason"]
+            }
+          },
+          "required": ["appointment"]
+        },
+        "annotations": {
+          "readOnlyHint": false,
+          "untrustedContentHint": false,
+          "consequentialHint": true
+        }
+      }
+    }
+  ]
+}
