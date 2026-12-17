@@ -50,8 +50,9 @@ export default function LoginPage() {
 
   return (
     <section className="sheet narrow">
+
       <p className="eyebrow">Session</p>
-      <h1>Log in</h1>
+      <h1>Log in </h1>
       <p className="protocol-note" data-testid="webmcp-status">
         {webmcpStatus}
       </p>
