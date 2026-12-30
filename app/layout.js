@@ -1,22 +1,20 @@
+import { AppProvider } from "../components/AppContext";
 import { SiteHeader } from "../components/SiteHeader";
-import { apiUrl } from "../lib/api";
 import "./globals.css";
 
 export const metadata = {
-  title: {
-    default: "Northline",
-    template: "%s · Northline",
-  },
-  description: "Book a clinic appointment.",
+  title: { default: "Northline Market", template: "%s · Northline Market" },
+  description: "Buy and sell products yourself or through AI agents with scoped access.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <SiteHeader />
-        <main>{children}</main>
-        <footer className="site-footer">API {apiUrl()}</footer>
+        <AppProvider>
+          <SiteHeader />
+          <main className="wrap">{children}</main>
+        </AppProvider>
       </body>
     </html>
   );
